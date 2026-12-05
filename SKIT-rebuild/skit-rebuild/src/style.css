@@ -151,7 +151,102 @@
     border-right: 0;
     border-bottom: 1px solid #30293b;
   }
+/* SKIT automatic device light/dark mode */
 
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #f7f5fb;
+    color: #211a2d;
+  }
+
+  .app-shell {
+    background: #f7f5fb;
+    color: #211a2d;
+  }
+
+  .topbar,
+  .edit-panel,
+  .dash-card,
+  .repeat-card,
+  .auth-card,
+  .plan {
+    background-color: #ffffff;
+    color: #211a2d;
+    border-color: #e6dfed;
+  }
+
+  .muted,
+  .field-hint,
+  .panel-title p {
+    color: #71677d;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    background: #f7f5fb;
+    color: #211a2d;
+    border-color: #ded5e8;
+  }
+
+  .side-tabs button {
+    color: #71677d;
+  }
+
+  .side-tabs button.active {
+    background: #eee7f8;
+    color: #7446a8;
+  }
+
+  .icon-button {
+    color: #44364f;
+  }
+
+  .savebar {
+    background: rgba(247,245,251,.94);
+    border-color: #e6dfed;
+  }
+
+  .dashboard,
+  .editor {
+    color: #211a2d;
+  }
+
+  .landing {
+    background: #f7f5fb;
+    color: #211a2d;
+  }
+
+  .nav a:not(.wordmark),
+  .nav button,
+  .feature p,
+  .hero-copy {
+    color: inherit;
+  }
+
+  .mock-window {
+    background: #ffffff;
+    color: #211a2d;
+    border-color: #e6dfed;
+  }
+
+  .mock-top {
+    background: #eeeaf3;
+  }
+
+  .not-found {
+    background: #f7f5fb;
+    color: #211a2d;
+  }
+}
   .dash-limits div:last-child {
     border-bottom: 0;
   }
