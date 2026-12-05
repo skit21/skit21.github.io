@@ -85,7 +85,16 @@ function App(){
    api('/me')
     .then(data=>{
      setSession({user:data.user});
-     setProfile({...starter,...data.profile});
+     setProfile({
+  ...starter,
+  ...data.profile,
+  username: data.user.username,
+  display_name:
+    data.profile?.display_name &&
+    data.profile.display_name !== 'Your Name'
+      ? data.profile.display_name
+      : data.user.username
+});
     })
     .catch(()=>{
      localStorage.removeItem(TOKEN_KEY);
