@@ -148,19 +148,37 @@ function App(){
  },[]);
 
  useEffect(()=>{
-  if(page&&mode==='public')loadPublic(page);
+  if(page&&mode==='public'){
+   loadPublic(page);
+  }
  },[page,mode]);
 
+ // FIXED: Supports both {user:{username}} and {username} API responses.
  async function loadPublic(name){
   try{
-   const data=await api('/profiles/'+encodeURIComponent(name.toLowerCase()));
+   setPublicProfile(null);
+
+   const data=await api(
+    '/profiles/'+encodeURIComponent(name.toLowerCase())
+   );
+
+   const loadedUsername=
+    data.user?.username||
+    data.username||
+    data.profile?.username||
+    name;
+
    setPublicProfile({
     ...starter,
-    ...data.profile,
-    username:data.user.username,
-    discord_servers:data.discord_servers||data.profile?.discord_servers||[]
+    ...(data.profile||{}),
+    username:loadedUsername,
+    discord_servers:
+     data.discord_servers||
+     data.profile?.discord_servers||
+     []
    });
-  }catch{
+  }catch(error){
+   console.error('Failed to load public profile:',error);
    setPublicProfile(null);
   }
  }
@@ -950,8 +968,8 @@ function DiscordManager({profile,onPremium}){
 function PublicPage({profile,onBack}){
  if(!profile)return <div className="not-found">
   <a className="wordmark" href="/">SKIT✳</a>
-  <h1>Page not found.</h1>
-  <p>This little corner of the internet doesn't exist yet.</p>
+  <h1>Loading page…</h1>
+  <p>If this takes too long, the profile could not be loaded.</p>
   <button className="button" onClick={onBack}>Go home</button>
  </div>;
 
