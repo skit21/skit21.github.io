@@ -783,7 +783,7 @@ function FileManager({profile,onPremium}){
   try{
    for(const file of selected){
     if(file.size>100*1024*1024){
-     throw Error(`${file.name} is larger than the 100 MB per-file limit.`);
+     throw Error(`${file.name} is larger than the 1 GB per-file limit.`);
     }
 
     const response=await fileRequest('/files',{
@@ -850,7 +850,7 @@ function FileManager({profile,onPremium}){
    <div className="storage-track">
     <div style={{width:Math.min(100,used/limit*100)+'%'}}/>
    </div>
-   <div className="field-hint">{profile.is_premium?'Premium storage':'Free storage'} · 100 MB maximum per file</div>
+   <div className="field-hint">{profile.is_premium?'Premium storage':'Free storage'} · 1 GB maximum per file</div>
   </div>
 
   {!profile.is_premium&&<div className="locked-note">
